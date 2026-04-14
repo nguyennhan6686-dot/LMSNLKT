@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "A student in the system",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "score": { "type": "number" },
+        "rank": { "type": "number" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["name", "score", "rank"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "A lesson content",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "docUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["completed", "pending"] }
+      },
+      "required": ["title", "status"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "A quiz question",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["multiple_choice", "fill_in_blank", "short_answer", "true_false", "drag_drop", "essay", "ordering"] },
+        "question": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "correctAnswer": { "type": "string" },
+        "explanation": { "type": "string" }
+      },
+      "required": ["type", "question", "correctAnswer"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "An assignment given to students",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "contentId": { "type": "string" },
+        "contentType": { "type": "string", "enum": ["lesson", "quiz"] },
+        "assignees": { "type": ["string", "array"] },
+        "dueDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed", "overdue"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "dueDate", "status"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the application",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "student", "teacher"] },
+        "name": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "username": { "type": "string" },
+        "coins": { "type": "number", "description": "Total coins earned" },
+        "badges": { "type": "array", "items": { "type": "string" }, "description": "List of badge IDs earned" },
+        "subject": { "type": "string", "description": "Subject for teachers" },
+        "department": { "type": "string", "description": "Department for teachers" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "GlobalSettings": {
+      "title": "GlobalSettings",
+      "description": "Global application settings",
+      "type": "object",
+      "properties": {
+        "themeConfig": { "type": "object" }
+      }
+    },
+    "Game": {
+      "title": "Game",
+      "description": "A game configuration",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["quiz", "memory", "matching", "scramble"] },
+        "badgeName": { "type": "string" },
+        "badgeIcon": { "type": "string", "description": "Lucide icon name" },
+        "color": { "type": "string" },
+        "coinReward": { "type": "number" },
+        "minScoreToWin": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] }
+      },
+      "required": ["name", "type", "badgeName", "coinReward"]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "A record of a played game",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "gameId": { "type": "string" },
+        "score": { "type": "number" },
+        "coinsEarned": { "type": "number" },
+        "badgeEarned": { "type": "boolean" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "gameId", "score", "timestamp"]
+    },
+    "Username": {
+      "title": "Username",
+      "description": "Mapping of username to email",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "uid": { "type": "string" }
+      },
+      "required": ["email", "uid"]
+    }
+  },
+  "firestore": {
+    "students": { "schema": "Student", "description": "Collection of students" },
+    "lessons": { "schema": "Lesson", "description": "Collection of lessons" },
+    "questions": { "schema": "Question", "description": "Collection of questions" },
+    "assignments": { "schema": "Assignment", "description": "Collection of assignments" },
+    "users": { "schema": "User", "description": "Collection of users" },
+    "usernames": { "schema": "Username", "description": "Collection of username mappings" },
+    "games": { "schema": "Game", "description": "Collection of games" },
+    "gameSessions": { "schema": "GameSession", "description": "Collection of game sessions" },
+    "settings": { "schema": "GlobalSettings", "description": "Global application settings" }
+  }
+}
